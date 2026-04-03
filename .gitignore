@@ -1,0 +1,14 @@
+# Build & outputs
+build/
+outputs/
+
+# Go
+*.test
+*.out
+
+# Diagnostics
+*.prof
+*.trace
+
+# OS
+.DS_Store
