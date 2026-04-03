@@ -15,18 +15,18 @@ A deterministic, concurrent auction simulator written in Go. Runs a configurable
 ## How It Works
 
 1. **40 auctions start simultaneously.** Each auction generates 20 random
-   attributes describing the item for sale.
+  attributes describing the item for sale.
 2. **100 bidders receive the attributes.** Each bidder independently decides
-   whether to respond (~70% response rate) and how long to think (1–50 ms).
+  whether to respond (~70% response rate) and how long to think (1–50 ms).
 3. **Bidder tasks run through a shared bounded worker pool** (400 workers by
-   default) so goroutine count stays controlled regardless of auction count.
+  default) so goroutine count stays controlled regardless of auction count.
 4. **Each auction closes on a timeout** (500 ms by default). Only bids received
-   before the timeout count. The auction goroutine blocks on
+  before the timeout count. The auction goroutine blocks on
    `context.WithTimeout` — no polling.
 5. **Winner is selected** from collected bids: highest bid wins; ties broken by
-   earliest arrival, then lowest bidder ID.
+  earliest arrival, then lowest bidder ID.
 6. **Results are written atomically** (temp file → rename) — one JSON file per
-   auction plus a run summary.
+  auction plus a run summary.
 
 Total wall time is roughly one auction timeout since all 40 run concurrently.
 
@@ -46,21 +46,31 @@ make build
 ### Run a simulation
 
 ```sh
+make run
+# binary build and run for auction-sim
+```
+
+**OR**
+
+```sh
 ./build/auction-sim run --config configs/default.json
 ```
 
 **Flags:**
 
-| Flag | Description |
-|------|-------------|
-| `--config` | Path to JSON config file **(required)** |
-| `--seed` | Override the seed from config |
-| `--cpuprofile` | Write CPU profile to `diagnostics/cpu.pprof` |
-| `--trace` | Write execution trace to `diagnostics/trace.out` |
-| `--metrics` | Write runtime metrics snapshot |
-| `-v, --verbose` | Enable debug logging |
+
+| Flag            | Description                                      |
+| --------------- | ------------------------------------------------ |
+| `--config`      | Path to JSON config file **(required)**          |
+| `--seed`        | Override the seed from config                    |
+| `--cpuprofile`  | Write CPU profile to `diagnostics/cpu.pprof`     |
+| `--trace`       | Write execution trace to `diagnostics/trace.out` |
+| `--metrics`     | Write runtime metrics snapshot                   |
+| `-v, --verbose` | Enable debug logging                             |
+
 
 ### Example flag commands
+
 ```sh
 # Override seed for deterministic replay
 ./build/auction-sim run --config configs/default.json --seed 12345
@@ -100,19 +110,21 @@ Configuration is a JSON file. Example (`configs/default.json`):
 }
 ```
 
-| Field                 | Description                                        |
-|-----------------------|----------------------------------------------------|
-| `auctions_total`      | Number of auctions to run (must be 40)             |
-| `concurrent_auctions` | Auctions in flight simultaneously (must be 40)     |
-| `bidders_total`       | Bidders per auction (must be 100)                  |
-| `attributes_count`    | Attributes per auction object (must be 20)         |
-| `auction_timeout_ms`  | How long each auction stays open (milliseconds)    |
+
+| Field                 | Description                                            |
+| --------------------- | ------------------------------------------------------ |
+| `auctions_total`      | Number of auctions to run (must be 40)                 |
+| `concurrent_auctions` | Auctions in flight simultaneously (must be 40)         |
+| `bidders_total`       | Bidders per auction (must be 100)                      |
+| `attributes_count`    | Attributes per auction object (must be 20)             |
+| `auction_timeout_ms`  | How long each auction stays open (milliseconds)        |
 | `worker_pool_size`    | Bidder worker goroutines (0 = auto: 4×NumCPU, min 400) |
-| `output_base_dir`     | Root directory for all output files                |
-| `seed`                | RNG seed — same seed produces identical results    |
-| `enable_sqlite`       | Write results to SQLite in addition to JSON files  |
-| `gomaxprocs`          | Override GOMAXPROCS (0 = use Go runtime default)   |
-| `memory_limit_mb`     | Soft memory limit in MiB (0 = no limit)            |
+| `output_base_dir`     | Root directory for all output files                    |
+| `seed`                | RNG seed — same seed produces identical results        |
+| `enable_sqlite`       | Write results to SQLite in addition to JSON files      |
+| `gomaxprocs`          | Override GOMAXPROCS (0 = use Go runtime default)       |
+| `memory_limit_mb`     | Soft memory limit in MiB (0 = no limit)                |
+
 
 The config parser rejects unknown fields and validates all values before the
 simulation starts.
@@ -210,18 +222,23 @@ outputs/run_<timestamp>_<seed>/
 │       └── sim_test.go       # End-to-end integration tests
 ├── go.mod
 ├── go.sum
-└── Makefile
+├── Makefile
+├── OUTPUT.md
+└── README.md
 ```
 
 ## Make Targets
 
-| Target | Description |
-|--------|-------------|
-| `make build` | Build the binary |
-| `make run` | Build and run with `configs/default.json` |
-| `make verify` | Verify the most recent output directory |
-| `make test` | Run all tests |
-| `make race` | Run tests with race detector |
-| `make lint` | Run `go vet` |
-| `make fuzz` | Fuzz-test config loading for 30 seconds |
-| `make clean` | Remove build artifacts and outputs |
+
+| Target        | Description                               |
+| ------------- | ----------------------------------------- |
+| `make build`  | Build the binary                          |
+| `make run`    | Build and run with `configs/default.json` |
+| `make verify` | Verify the most recent output directory   |
+| `make test`   | Run all tests                             |
+| `make race`   | Run tests with race detector              |
+| `make lint`   | Run `go vet`                              |
+| `make fuzz`   | Fuzz-test config loading for 30 seconds   |
+| `make clean`  | Remove build artifacts and outputs        |
+
+
