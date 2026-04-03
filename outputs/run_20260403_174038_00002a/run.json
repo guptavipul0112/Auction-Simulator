@@ -1,0 +1,16 @@
+{
+  "run_id": "run_20260403_174038_00002a",
+  "started_at": "2026-04-03T23:10:38.434331+05:30",
+  "finished_at": "2026-04-03T23:10:38.948348+05:30",
+  "duration_ms": 514,
+  "auctions_total": 40,
+  "auctions_completed": 40,
+  "auction_timeout_ms": 500,
+  "seed": 42,
+  "summary": {
+    "total_bids": 2803,
+    "auctions_with_winner": 40,
+    "avg_bids_per_auction": 70.075,
+    "max_bid_cents": 85949
+  }
+}

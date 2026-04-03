@@ -1,0 +1,13 @@
+{
+  "auctions_total": 40,
+  "concurrent_auctions": 40,
+  "bidders_total": 100,
+  "attributes_count": 20,
+  "auction_timeout_ms": 500,
+  "worker_pool_size": 400,
+  "output_base_dir": "outputs",
+  "seed": 42,
+  "enable_sqlite": false,
+  "gomaxprocs": 0,
+  "memory_limit_mb": 0
+}

@@ -1,6 +1,5 @@
 # Build & outputs
 build/
-outputs/
 
 # Go
 *.test
