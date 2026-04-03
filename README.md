@@ -60,6 +60,18 @@ make build
 | `--metrics` | Write runtime metrics snapshot |
 | `-v, --verbose` | Enable debug logging |
 
+### Example flag commands
+```sh
+# Override seed for deterministic replay
+./build/auction-sim run --config configs/default.json --seed 12345
+
+# With optional diagnostics
+./build/auction-sim run --config configs/default.json --metrics
+./build/auction-sim run --config configs/default.json --cpuprofile cpu.prof
+./build/auction-sim run --config configs/default.json --trace exec.trace
+./build/auction-sim run --config configs/default.json --verbose
+```
+
 ### Verify output artifacts
 
 ```sh
